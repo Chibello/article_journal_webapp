@@ -1,0 +1,59 @@
+{% extends 'journal/base.html' %}
+
+{% block content %}
+<section class="search-results">
+    <h2>Search Results</h2>
+    
+    <div class="search-form">
+        <form method="get" action="{% url 'journal:search' %}">
+            <div class="form-group">
+                <input type="text" name="query" value="{{ query }}" placeholder="Enter search terms...">
+            </div>
+            <div class="form-group">
+                <label>Search in:</label>
+                <label><input type="radio" name="search_in" value="title" {% if form.search_in.value == 'title' or not form.search_in.value %}checked{% endif %}> Title/Abstract</label>
+                <label><input type="radio" name="search_in" value="author" {% if form.search_in.value == 'author' %}checked{% endif %}> Author</label>
+                <label><input type="radio" name="search_in" value="keyword" {% if form.search_in.value == 'keyword' %}checked{% endif %}> Keywords</label>
+            </div>
+            <button type="submit" class="btn">Search</button>
+        </form>
+    </div>
+    
+    {% if query %}
+        <div class="results-count">
+            <p>Found {{ results.count }} result{{ results.count|pluralize }} for "{{ query }}"</p>
+        </div>
+        
+        {% if results %}
+        <div class="article-grid">
+            {% for article in results %}
+            <div class="article-card">
+                <h3><a href="{% url 'journal:article_detail' article.pk %}">{{ article.title }}</a></h3>
+                <p class="authors">{{ article.authors }}</p>
+                <p class="abstract">{{ article.abstract|truncatewords:20 }}</p>
+                <div class="article-meta">
+                    <span>Published in: {{ article.issue }}</span>
+                    <span>Views: {{ article.views }}</span>
+                    <span>Downloads: {{ article.downloads }}</span>
+                </div>
+                <div class="article-actions">
+                    <a href="{% url 'journal:download_article' article.pk 'pdf' %}" class="btn btn-small">Download PDF</a>
+                    {% if article.doc_file %}
+                    <a href="{% url 'journal:download_article' article.pk 'doc' %}" class="btn btn-small">Download DOC</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <p>No articles found matching your search criteria.</p>
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="search-instructions">
+            <p>Enter a search term to find articles in the journal.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

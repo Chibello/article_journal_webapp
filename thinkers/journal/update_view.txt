@@ -1,0 +1,282 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.admin.views.decorators import staff_member_required
+from django.http import HttpResponse, FileResponse
+from django.db.models import Q
+from django.utils.text import slugify
+from django.utils import timezone
+from django.contrib import messages
+from django.core.mail import send_mail
+from collections import defaultdict
+import os
+
+from .models import Issue, Article, SubmissionGuideline, BoardMember
+from .forms import ArticleSubmissionForm, SearchForm, BoardMemberForm
+
+
+# ===================== HOME =====================
+def index(request):
+    latest_issue = Issue.objects.first()
+    recent_articles = Article.objects.filter(status='published')[:6]
+    all_issues = Issue.objects.all()[:10]
+
+    grouped_issues = defaultdict(list)
+    for issue in all_issues:
+        grouped_issues[issue.number].append(issue)
+
+    grouped_issues = dict(sorted(grouped_issues.items(), reverse=True))
+
+    return render(request, 'journal/index.html', {
+        'latest_issue': latest_issue,
+        'recent_articles': recent_articles,
+        'all_issues': all_issues,
+        'grouped_issues': grouped_issues,
+        'show_sidebar': True,
+    })
+
+
+# ===================== BASIC PAGES =====================
+def about(request):
+    return render(request, 'journal/about.html')
+
+
+def contact(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        message = request.POST.get('message')
+
+        if name and email and message:
+            full_message = f"From: {name} <{email}>\n\nMessage:\n{message}"
+
+            send_mail(
+                subject=f"Contact form submission from {name}",
+                message=full_message,
+                from_email=None,
+                recipient_list=['editor@africanjournalofphilosophy.com'],
+            )
+
+            messages.success(request, "Message sent successfully!")
+        else:
+            messages.error(request, "Please fill all fields.")
+
+    return render(request, 'journal/contact.html')
+
+
+# ===================== ARTICLES =====================
+def articles(request):
+    articles = Article.objects.filter(status='published')
+    return render(request, 'journal/articles.html', {'articles': articles})
+
+
+def article_detail(request, pk):
+    article = get_object_or_404(Article, pk=pk, status='published')
+    article.increment_views()
+    return render(request, 'journal/article_detail.html', {'article': article})
+
+
+# ===================== ISSUES =====================
+def issues(request):
+    issues = Issue.objects.all()
+    return render(request, 'journal/issues.html', {'issues': issues})
+
+
+def issue_detail(request, pk):
+    issue = get_object_or_404(Issue, pk=pk)
+    articles = issue.articles.filter(status='published')
+
+    return render(request, 'journal/issue_detail.html', {
+        'issue': issue,
+        'articles': articles
+    })
+
+
+# ===================== SUBMISSION =====================
+def submission(request):
+    guidelines = SubmissionGuideline.objects.all()
+
+    if request.method == 'POST':
+        form = ArticleSubmissionForm(request.POST, request.FILES)
+        if form.is_valid():
+            article = form.save(commit=False)
+            article.status = 'submitted'
+            article.save()
+            return redirect('journal:submission_success')
+    else:
+        form = ArticleSubmissionForm()
+
+    return render(request, 'journal/submission.html', {
+        'guidelines': guidelines,
+        'form': form
+    })
+
+
+def submission_success(request):
+    return render(request, 'journal/submission_success.html')
+
+
+# ===================== SEARCH =====================
+def search(request):
+    results = []
+    query = None
+    form = SearchForm(request.GET or None)
+
+    if form.is_valid():
+        query = form.cleaned_data.get('query')
+        search_in = form.cleaned_data.get('search_in')
+
+        if search_in == 'title':
+            results = Article.objects.filter(
+                Q(title__icontains=query) | Q(abstract__icontains=query),
+                status='published'
+            )
+        elif search_in == 'author':
+            results = Article.objects.filter(
+                authors__icontains=query,
+                status='published'
+            )
+        elif search_in == 'keyword':
+            results = Article.objects.filter(
+                keywords__icontains=query,
+                status='published'
+            )
+
+    return render(request, 'journal/search.html', {
+        'form': form,
+        'query': query,
+        'results': results
+    })
+
+
+# ===================== FILE HANDLING (FIXED 🔥) =====================
+def view_article_file(request, pk, file_type):
+    article = get_object_or_404(Article, pk=pk, status='published')
+    safe_title = slugify(article.title)  # ✅ FIX
+
+    if file_type == 'pdf' and article.pdf_file:
+        response = FileResponse(article.pdf_file.open('rb'), content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="{safe_title}.pdf"'
+        return response
+
+    elif file_type == 'doc' and article.doc_file:
+        response = FileResponse(
+            article.doc_file.open('rb'),
+            content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        )
+        response['Content-Disposition'] = f'inline; filename="{safe_title}.docx"'
+        return response
+
+    return HttpResponse("File not found", status=404)
+
+
+def download_article_file(request, pk, file_type):
+    article = get_object_or_404(Article, pk=pk, status='published')
+    article.increment_downloads()
+    safe_title = slugify(article.title)  # ✅ FIX
+
+    if file_type == 'pdf' and article.pdf_file:
+        response = FileResponse(article.pdf_file.open('rb'), content_type='application/pdf')
+        response['Content-Disposition'] = f'attachment; filename="{safe_title}.pdf"'
+        return response
+
+    elif file_type == 'doc' and article.doc_file:
+        response = FileResponse(
+            article.doc_file.open('rb'),
+            content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        )
+        response['Content-Disposition'] = f'attachment; filename="{safe_title}.docx"'
+        return response
+
+    return HttpResponse("File not found", status=404)
+
+
+# ===================== ADMIN =====================
+@login_required
+@user_passes_test(lambda u: u.is_staff)
+def manage_articles(request):
+    return render(request, 'journal/admin/manage_articles.html', {
+        'articles': Article.objects.all()
+    })
+
+
+@login_required
+@user_passes_test(lambda u: u.is_staff)
+def upload_article(request):
+    form = ArticleSubmissionForm(request.POST or None, request.FILES or None)
+
+    if form.is_valid():
+        article = form.save(commit=False)
+        article.status = 'published'
+        article.save()
+        return redirect('journal:manage_articles')
+
+    return render(request, 'journal/admin/upload_article.html', {
+        'form': form,
+        'title': 'Upload Article'
+    })
+
+
+@login_required
+@user_passes_test(lambda u: u.is_staff)
+def delete_article(request, pk):
+    article = get_object_or_404(Article, pk=pk)
+
+    if request.method == 'POST':
+        if article.pdf_file:
+            article.pdf_file.delete()
+        if article.doc_file:
+            article.doc_file.delete()
+
+        article.delete()
+        return redirect('journal:manage_articles')
+
+    return render(request, 'journal/admin/delete_article.html', {
+        'article': article
+    })
+
+
+# ===================== CURRENT ISSUE =====================
+def current_paper(request):
+    current_issue = Issue.objects.filter(
+        published_date__lte=timezone.now()
+    ).order_by('-published_date').first()
+
+    future_issue = Issue.objects.filter(
+        published_date__gt=timezone.now()
+    ).order_by('published_date').first()
+
+    recent_articles = Article.objects.filter(
+        status='published',
+        issue=current_issue
+    ) if current_issue else []
+
+    return render(request, 'journal/current_paper.html', {
+        'current_issue': current_issue,
+        'future_issue': future_issue,
+        'recent_articles': recent_articles,
+        'show_sidebar': False,
+    })
+
+
+# ===================== BOARD =====================
+def editorial_board(request):
+    roles = ['chief_editor', 'editor', 'secretary', 'member', 'consultant']
+    board_members = {role: BoardMember.objects.filter(role=role) for role in roles}
+
+    return render(request, 'journal/editorial_board.html', {
+        'board_members': board_members
+    })
+
+
+@staff_member_required
+def board(request):
+    form = BoardMemberForm(request.POST or None)
+
+    if form.is_valid():
+        form.save()
+        return redirect('editorial_board')
+
+    return render(request, 'journal/board.html', {
+        'form': form,
+        'board_members': BoardMember.objects.all()
+    })

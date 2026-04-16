@@ -1,0 +1,43 @@
+{% extends 'journal/base.html' %}
+
+{% block content %}
+<div class="admin-header">
+    <h2>Manage Articles</h2>
+    <a href="{% url 'journal:upload_article' %}" class="btn">Upload New Article</a>
+</div>
+
+<div class="admin-content">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Authors</th>
+                <th>Issue</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for article in articles %}
+            <tr>
+                <td>{{ article.title }}</td>
+                <td>{{ article.authors }}</td>
+                <td>{{ article.issue }}</td>
+                <td>{{ article.get_status_display }}</td>
+                <td>{{ article.date_submitted|date:"M d, Y" }}</td>
+                <td class="actions">
+                    <a href="{% url 'journal:article_detail' article.pk %}" class="btn btn-small">View</a>
+                    <a href="{% url 'journal:edit_article' article.pk %}" class="btn btn-small">Edit</a>
+                    <a href="{% url 'journal:delete_article' article.pk %}" class="btn btn-small btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No articles found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

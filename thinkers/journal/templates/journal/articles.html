@@ -1,0 +1,21 @@
+{% extends "journal/base.html" %}
+
+{% block content %}
+<div class="articles-page">
+    <h1>Published Articles</h1>
+
+    {% if articles %}
+        <ul class="article-list">
+            {% for article in articles %}
+                <li>
+                    <h3><a href="{% url 'journal:article_detail' article.pk %}">{{ article.title|linebreaksbr }}</a></h3>
+                    <p><strong>Authors:</strong> {{ article.authors|linebreaksbr}}</p>
+                    <p><strong>Keywords:</strong> {{ article.keywords|linebreaksbr }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No published articles available yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

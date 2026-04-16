@@ -1,0 +1,24 @@
+{% extends 'journal/base.html' %}
+
+{% block content %}
+
+<h1>{{ issue }}</h1>
+
+<ul>
+  {% for article in articles %}
+    <li>
+      {{ article.title }} by {{ article.authors }}
+      - <a href="{% url 'journal:article_detail' article.pk %}">View</a>
+      {% if article.pdf_file %}
+        - <a href="{% url 'journal:download_article' article.pk 'pdf' %}">Download PDF</a>
+      {% endif %}
+      {% if article.doc_file %}
+        - <a href="{% url 'journal:download_article' article.pk 'doc' %}">Download DOC</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No articles in this issue.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

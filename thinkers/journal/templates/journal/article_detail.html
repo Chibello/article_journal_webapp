@@ -1,0 +1,40 @@
+{% extends "journal/base.html" %}
+
+{% block content %}
+
+<h2>{{ article.title|linebreaksbr }} <small>{{ article.keywords|linebreaksbr }}</small></h2>
+
+<!--h3>Authors</h3-->
+<p>{{ article.authors|linebreaksbr }}</p>
+
+
+<!--
+{% if article.keywords %}
+<h3>Keywords</h3>
+<p>{{ article.keywords|linebreaksbr }}</p>
+{% endif %}
+-->
+
+
+
+{% if article.abstract %}
+<!--h3>Abstract</h3-->
+<p>{{ article.abstract|linebreaksbr }}</p>
+{% endif %}
+
+
+
+
+<br>
+
+{% if article.pdf_file %}
+  <a href="{% url 'journal:view_article_file' article.pk 'pdf' %}" target="_blank" class="btn">View PDF</a>
+  <a href="{% url 'journal:download_article_file' article.pk 'pdf' %}" class="btn">Download PDF</a>
+{% endif %}
+
+{% if article.doc_file %}
+  <a href="{% url 'journal:view_article_file' article.pk 'doc' %}" target="_blank" class="btn">View DOCX</a>
+  <a href="{% url 'journal:download_article_file' article.pk 'doc' %}" class="btn">Download DOCX</a>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,74 @@
+<h2>Editorial Board</h2>
+
+<div class="editorial-board">
+  {% for role, members in board_members.items %}
+    <h3>{{ role_labels[role] }}</h3>
+    {% if members %}
+      <ul>
+        {% for member in members %}
+          <li>{{ member.name }} — {{ member.occupation }} — 
+              <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No {{ role_labels[role] }} found.</p>
+    {% endif %}
+  {% endfor %}
+</div>
+
+
+####################################################################
+{% extends "journal/base.html" %}
+{% block content %}
+
+<h1>Current Issue</h1>
+{% if current_issue %}
+  <p>{{ current_issue.title }} - Published on {{ current_issue.published_date|date:"F d, Y" }}</p>
+{% else %}
+  <p>No current issue available.</p>
+{% endif %}
+
+<h1>Upcoming Issue</h1>
+<!--{% if future_issue %}
+  <p>{{ future_issue.title }} - Expected on {{ future_issue.published_date|date:"F d, Y" }}</p>
+{% else %}
+  <p>No upcoming issues planned.</p>
+{% endif %}-->
+
+<h2>Recent Articles</h2>
+{% if recent_articles %}
+  <ul>
+    {% for article in recent_articles %}
+      <li>
+        <h3>{{ article.title }}</h3>
+        <p><strong>Authors:</strong> {{ article.authors }}</p>
+        <p><strong>Published:</strong> {{ article.published_date|date:"F d, Y" }}</p>
+        <div class="paper-abstract">
+          <h4>Abstract</h4>
+          <p>{{ article.abstract }}</p>
+        </div>
+
+        <div class="paper-content">
+          <h4>Full Paper</h4>
+          {{ article.content|safe }}
+        </div>
+
+        {% if article.pdf_file %}
+          <a href="{% url 'journal:view_article_file' article.pk 'pdf' %}" target="_blank" class="btn">View PDF</a>
+          <a href="{% url 'journal:download_article_file' article.pk 'pdf' %}" class="btn">Download PDF</a>
+        {% endif %}
+
+        {% if article.doc_file %}
+          <a href="{% url 'journal:view_article_file' article.pk 'doc' %}" target="_blank" class="btn">View DOCX</a>
+          <a href="{% url 'journal:download_article_file' article.pk 'doc' %}" class="btn">Download DOCX</a>
+        {% endif %}
+      </li>
+      <hr>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No recent articles found.</p>
+{% endif %}
+
+{% endblock %}

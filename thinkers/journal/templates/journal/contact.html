@@ -1,0 +1,38 @@
+{% extends "journal/base.html" %}
+{% block content %}
+<h2>Contact Us</h2>
+<p>If you have any questions or inquiries especially on how to publish your work in our 
+  journal website, feel free to reach out to us.</p>
+<ul>
+  <li><strong>Email:</strong> <a href="mailto:fartsconference@gmail.com">fartsconference@gmail.com</a></li>
+  <li><strong>Phone:</strong> +2347087420384</li>
+  <li><strong>Address:</strong> Godfrey Okoye University, Enugu</li>
+</ul>
+<p>OR <a href="mailto:fartsconference@gmail.com">fartsconference@gmail.com</a></p>
+
+<!--<h3>Contact Form</h3>
+<p>If you need to make any inquiry on how to publish your work in our 
+  journal website, kindly email the Editor , Logos: African Journal  of Philosophy and Studies  through  08030968023 
+  <span id="cloakec825fea0131dcf0a49af22bcf8652fa">
+    <a href="mailto:logosphilosophyjournal@gmail.com">logosphilosophyjournal@gmail.com</a>
+  </span>
+</p>
+<p>OR <a href="mailto:admin@africanjournalofphilosophy.com">admin@africanjournalofphilosophy.com</a></p>-->	
+<!--
+<h3>Contact Form</h3>
+<form action="{% url 'journal:contact' %}" method="post">
+  {% csrf_token %}
+  <label for="name">Name:</label><br />
+  <input type="text" id="name" name="name" required /><br /><br />
+  
+  <label for="email">Email:</label><br />
+  <input type="email" id="email" name="email" required /><br /><br />
+  
+  <label for="message">Message:</label><br />
+  <textarea id="message" name="message" rows="5" required></textarea><br /><br />
+  
+  <button type="submit" class="btn">Send Message</button>
+</form>
+-->
+
+{% endblock %}

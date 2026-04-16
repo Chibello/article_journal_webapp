@@ -1,0 +1,110 @@
+{% extends "journal/base.html" %}
+{% block content %}
+<style>
+{
+  
+}
+</style>
+<!--<center>-->
+<h2>Editorial Board</h2> <hr>
+
+<div class="editorial-board-section">
+  <h3>Chief Editor</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Chief Editor" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <!--p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p-->
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Chief Editor found.</p>
+    {% endfor %}
+  </div>
+</div> <hr>
+
+<!--
+<div class="editorial-board-section">
+  <h3>Editor</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Editor" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>-->
+        <!--p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p-->
+     <!-- </div>
+      {% endif %}
+    {% empty %}
+      <p>No Editors found.</p>
+    {% endfor %}
+  </div>
+</div> <hr>-->
+
+<!--
+<div class="editorial-board-section">
+  <h3>Secretary</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Secretary" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>-->
+        <!--p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p-->
+     <!-- </div>
+      {% endif %}
+    {% empty %}
+      <p>No Secretary found.</p>
+    {% endfor %}
+  </div>
+</div> <hr>-->
+
+<div class="editorial-board-section">
+  <h3>Members</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Member" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <!--p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p-->
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Members found.</p>
+    {% endfor %}
+  </div>
+</div> <hr>
+
+<div class="editorial-board-section">
+  <h3>Board of Consultants</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Editorial Consultant" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <!--p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p-->
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Board of Consultors found.</p>
+    {% endfor %}
+  </div>
+</div> <hr>
+
+<!--</center>-->
+<!--
+<h2>Editorial Board</h2>
+<div class="editorial-board-list">
+  {% for member in board_members %}
+  <div class="editorial-member">
+    <h3>{{ member.name }}</h3>
+    <p>{{ member.role }}</p>-->
+    <!--p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p-->
+<!--  </div>
+  {% empty %}
+  <p>No editorial board members found.</p>
+  {% endfor %}
+</div>-->
+
+
+
+{% endblock %}

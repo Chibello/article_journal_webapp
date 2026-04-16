@@ -1,0 +1,1 @@
+<!--<li><a href="{% url 'editorial_board' %}">Editorial Board</a></li> -->

@@ -1,0 +1,539 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Thinkers Journal</title>
+    <link rel="icon" type="images/png" href="journal/static/images/thinkers.png" size="32*32">
+  <link rel="icon" href="{% static 'journal/images/favicon.ico' %}" />
+  <!--link rel="icon" href="{% static 'static/images/favicon.ico' %}" /-->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'journal/css/style.css' %}" />
+  <style>
+    /* Basic Reset & Font */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f9fafb;
+      color: #333;
+      line-height: 1.6;
+    }
+    /* aligning txts*/
+    .justify-text{
+      text-align: justify;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      
+    }
+
+    /* Header */
+    header {
+      background: #003366;
+      color: #fff;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo img {
+      height: 50px;
+      width: auto;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    /* Search Bar */
+    .search-bar form {
+      display: flex;
+      max-width: 300px;
+      width: 100%;
+    }
+    .search-bar input[type="text"] {
+      flex-grow: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 3px 0 0 3px;
+      font-size: 1rem;
+    }
+    .search-bar button {
+      background: #ff6600;
+      border: none;
+      padding: 8px 16px;
+      color: white;
+      cursor: pointer;
+      border-radius: 0 3px 3px 0;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    .search-bar button:hover {
+      background: #e55b00;
+    }
+
+    /* Navigation */
+    nav {
+      margin-top: 10px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 10px;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      color: #ffcc00;
+    }
+
+    /* Dropdown */
+    .admin-menu:hover > .submenu {
+      display: block;
+    }
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 36px;
+      left: 0;
+      background: #004080;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      min-width: 180px;
+      z-index: 1000;
+    }
+    .submenu li {
+      width: 100%;
+    }
+    .submenu li a {
+      padding: 10px 15px;
+      display: block;
+      font-weight: normal;
+      color: #fff;
+    }
+    .submenu li a:hover {
+      background: #0066cc;
+      color: #fff;
+    }
+
+    /* Main content layout */
+    .main-container {
+      display: flex;
+      gap: 50px;
+      margin: 50px 0;
+      
+    }
+    main {
+      flex: 3;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      
+    }
+    aside.sidebar {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+
+    /* Sidebar sections */
+    .sidebar-section {
+      margin-bottom: 30px;
+    }
+    .sidebar-section h3 {
+      border-bottom: 2px solid #ff6600;
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+      font-weight: 700;
+      color: #003366;
+    }
+    .current-issue {
+      background: #ff6600;
+      color: white;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(255,102,0,0.3);
+    }
+    .current-issue h4 {
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .current-issue p {
+      margin: 0 0 15px 0;
+      font-style: italic;
+    }
+    .btn {
+      background: #003366;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-weight: 600;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: #001f4d;
+    }
+    ul.volume-list,
+    ul.popular-articles {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    ul.volume-list li,
+    ul.popular-articles li {
+      margin-bottom: 10px;
+    }
+    ul.volume-list li a,
+    ul.popular-articles li a {
+      text-decoration: none;
+      color: #003366;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    ul.volume-list li a:hover,
+    ul.popular-articles li a:hover {
+      color: #ff6600;
+    }
+
+    /* Footer */
+    footer {
+      background: #003366;
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+      font-size: 0.9rem;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .footer-section {
+      flex: 1;
+      min-width: 200px;
+    }
+    .footer-section h4 {
+      margin-bottom: 15px;
+      font-weight: 700;
+      color: #ffcc00;
+    }
+    .footer-section p,
+    .footer-section ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .footer-section ul li {
+      margin-bottom: 8px;
+    }
+    .footer-section ul li a {
+      color: white;
+      text-decoration: none;
+    }
+    .footer-section ul li a:hover {
+      text-decoration: underline;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+
+    /* Responsive */
+
+    /* Navbar toggle button */
+    #nav-toggle {
+      display: none;
+      background: none;
+      color: white;
+      font-size: 1.8rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      #nav-toggle {
+        display: block;
+        margin-top: 10px;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        background: #00264d;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 10px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        width: 100%;
+      }
+
+      .main-container {
+        flex-direction: column;
+        
+      }
+      aside.sidebar {
+        order: -1;
+        margin-bottom: 30px;
+      }
+      .footer-content {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+
+.volume-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+.issue-list {
+  list-style-type: none;
+  margin-left: 1rem;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="logo">
+          <!--img src="{% static 'journal/images/thinkers.jpg' %}" alt="Thinkers Journal" /-->
+          <img src="{% static 'images/thinkers.png' %}" alt="Thinkers Journal" />
+          <center><h1> THINKERS JOURNAL </h1></center>
+        </div>
+        <div class="search-bar">
+          <form action="{% url 'journal:search' %}" method="get">
+            <input
+              type="text"
+              name="query"
+              placeholder="Search articles..."
+              value="{{ request.GET.query }}"
+              aria-label="Search articles"
+            />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Responsive navbar toggle button -->
+      <button id="nav-toggle" aria-label="Toggle Navigation">&#9776;</button>
+
+      <nav>
+        <ul id="nav-list">
+          <li><a href="{% url 'journal:index' %}">Home</a></li>
+          <li><a href="{% url 'journal:about' %}">About the Journal</a></li>
+          <li><a href="{% url 'journal:editorial_board' %}">Editorial Board</a></li>
+          
+          <!--li><a href="{% url 'journal:issues' %}">Issues</a></li>
+          <li><a href="{% url 'journal:articles' %}">Articles</a></li-->
+          <li><a href="{% url 'journal:submission' %}">Submission Guidelines</a></li>
+          
+          <li><a href="{% url 'journal:current_paper' %}">Current Paper</a></li>
+          <li><a href="{% url 'journal:contact' %}">Contact Us</a></li>
+
+          {% if user.is_authenticated %}
+            <li class="admin-menu">
+              <a href="#">Admin &#9662;</a>
+              <ul class="submenu">
+                <li><a href="{% url 'admin:index' %}">Admin Dashboard</a></li>
+                <li><a href="{% url 'admin:logout' %}">Logout</a></li>
+              </ul>
+            </li>
+          {% else %}
+            <!--<li><a href="{% url 'admin:login' %}">Admin Login</a></li>-->
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container main-container">
+    <main>
+      {% block content %}
+      <!-- Page specific content goes here -->
+      {% endblock %}
+    </main>
+
+    {% if show_sidebar %}
+    <aside class="sidebar">
+      {% block sidebar %}
+      <!-- Sidebar Content -->
+      <div class="sidebar-section current-issue">
+        {% if latest_issue %}
+          <h3>Current Volume</h3>
+          <h4> {{ latest_issue. }} Issue {{ latest_issue.number }}</h4>
+          <p>Published on {{ latest_issue.published_date|date:"F j, Y" }}</p>
+          <a href="{% url 'journal:issue_detail' latest_issue.pk %}" class="btn">Read Issue</a>
+        {% else %}
+          <p>No current issue available.</p>
+        {% endif %}
+      </div>
+
+      <div class="sidebar-section">
+        <center><h3>Articles by Volumes </h3></center>
+          <ul class="volume-list">
+           {% for volume_number, issues in grouped_issues.items %}
+          <li>
+            <!--<strong>Volume {{ volume_number }}</strong>-->
+           <ul class="issue-list">
+               {% for issue in issues %}
+             <li>
+                <!--center--><a href="{% url 'journal:issue_detail' issue.pk %}">
+                {{issue.year}} - volume {{ issue.number }}
+               </a><!--/center-->
+              </li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% empty %}
+          <li>No issues available.</li>
+        {% endfor %}
+      </ul>
+            
+        <!--<ul class="volume-list">
+          {% for issue in all_issues %}
+          <li>
+            <a href="{% url 'journal:issue_detail' issue.pk %}">
+              Volume {{ issue.volume_number }}, Issue {{ issue.issue_number }}
+            </a>
+          </li>
+          {% empty %}
+          <li>No issues available.</li>
+          {% endfor %}
+        </ul>-->
+
+        <!--<ul class="volume-list">
+           {% for volume_number, issues in grouped_issues.items %}
+          <li>
+            <strong>Volume {{ volume_number }}</strong>
+           <ul class="issue-list">
+               {% for issue in issues %}
+             <li>
+                <a href="{% url 'journal:issue_detail' issue.pk %}">
+                {{issue.year}} - volume {{ issue.number }}
+               </a>
+              </li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% empty %}
+          <li>No issues available.</li>
+        {% endfor %}
+      </ul>-->
+
+      </div>
+
+      <!--<div class="sidebar-section">
+        <center><h3>Popular Articles</h3></center>
+        <ul class="popular-articles">
+          {% for article in recent_articles %}
+          <li>-->
+            <!--<a href="{% url 'journal:article_detail' article.pk %}">-->
+              <!--{{ article.title|truncatechars:60 }}-->
+             <!-- <center><a href="{% url 'journal:article_detail' article.pk %}">{{ article.title }} | {{article.keywords}} | {{ article.authors }}</a>-->
+              <!--p> {{ article.authors }} </p--><!--/center>
+            </a>
+          </li>
+          {% empty %}
+          <li>No popular articles found.</li>
+          {% endfor %}
+        </ul>
+      </div>-->
+      {% endblock %}
+    </aside>
+    {% endif %}
+  </div>
+
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h4>About Us</h4>
+        <p>Thinkers journal is high visibility peer-review academic journal of the Faculty of Arts, Godfrey Okoye University, Enugu, Nigeria.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>Email: fartsconference@gmail.com</p>
+        <p>Phone: +2347087420384</p>
+        <p>Address: Godfrey Okoye University, Enugu</p>
+      </div>
+      <!--<div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Twitter</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>-->
+    <div class="copyright">
+      &copy; {{ now.year }} {% now "Y" %} Thinkers Journal. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggle = document.getElementById("nav-toggle");
+      const navList = document.getElementById("nav-list");
+      toggle.addEventListener("click", () => {
+        navList.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+</html>

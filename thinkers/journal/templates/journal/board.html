@@ -1,0 +1,47 @@
+{% extends "journal/base.html" %}
+{% block content %}
+
+<h2>Add Board Members</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <fieldset>
+        <legend>Chief Editor</legend>
+        {{ chief_editor_form.as_p }}
+    </fieldset>
+
+    <!--fieldset>
+        <legend>Editor</legend>
+        {{ editor_form.as_p }}
+    </fieldset-->
+
+    <fieldset>
+        <legend>Board of Consultors</legend>
+        {{ consultor_form.as_p }}
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<hr>
+
+<h2>Current Editorial Board</h2>
+
+{% for role in roles %}
+  <h3>{{ role }}</h3>
+  <ul>
+    {% for member in board_members %}
+      {% if member.role == role %}
+        <li>{{ member.name }} — {{ member.occupation }} — 
+            <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+    {% if not board_members|dictsort:"role"|yesno:"yes,no" %}
+      <li>No {{ role }} found.</li>
+    {% endif %}
+  </ul>
+{% endfor %}
+
+{% endblock %}

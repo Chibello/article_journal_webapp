@@ -1,0 +1,22 @@
+{% extends 'journal/base.html' %}
+
+{% block content %}
+
+<h1>{{ issue }}</h1>
+
+<ul>
+  {% for article in articles %}
+    <li>
+      <a href="{% url 'journal:article_detail' article.pk %}">
+    {{ article.title }} <small> {{ article.keywords }} </small>
+      </a>
+     <p>{{ article.authors|linebreaksbr }}</p>
+     <p>{{ article.abstract|linebreaksbr }}</p>
+      
+    </li>
+  {% empty %}
+    <li>No articles in this issue.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

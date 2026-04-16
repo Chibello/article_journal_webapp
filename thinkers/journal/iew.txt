@@ -1,0 +1,52 @@
+def editorial_board(request):
+    # Assume you have a model EditorialMember or similar for the board
+    # For simplicity, we just pass a static list here.
+    board_members = [
+        {'name': 'Prof. Rina Okonkwo', 'role': 'Editor-in-Chief'},
+        {'name': 'Rev. Fr. Anacletus Ogbunkwu', 'role': 'Editor'},
+        {'name': 'Dr(Mrs) Ifeoma Ezedinachi', 'role': 'Secretary'},
+        {'name': 'Rev. Fr. prof. Nicolas Omenka', 'role': 'Members'},
+        {'name':  'prof. Richard Okafor', 'role': 'Members'},
+        {'name': 'Ven. Prof. Obasi-Kene', 'role': 'Members'},
+        {'name': 'Rev. Fr. Dr. Anthony-Uche Nwachukwu', 'role': 'Members'},
+        {'name': 'Mr. Justus Ugwu', 'role': 'Members'},
+        {'name': 'Mrs. Amaka Chime', 'role': 'Members'},
+        {'name': 'Rev. Fr. Prof. Dr. Christian Anieke: Vice Chancellor, Godfrey Okoye University, Enugu.', 'role': 'Consultants'},
+        {'name': 'Prof. Romanus Egudu: Dean emeritus, FAculty of Arts, Go-Uni. Enugu.', 'role': 'Consultants'},
+        {'name': 'Prof. Obasi Igwe: University of Nigeria, Nsukka.', 'role': 'Consultants'},
+        {'name': 'Prof. Augustine Igwe: Nnamdi Azikwe University, Awka.', 'role': 'Consultants'},
+        {'name': 'Prof. Alvan Ikoku Nwamara: Nnamdi Azikwe University, Awka.', 'role': 'Consultants'},
+        {'name': 'Prof. U.c anyanwu: University of Nigeria, Nsukka.', 'role': 'Consultants'},
+        {'name': 'Prof. Oliver Uche: Nnamdi Azikwe University, Awka.', 'role': 'Consultants'},
+        {'name': 'Prof. Richard Okafor: Godfrey Okoye University, Enugu.', 'role': 'Consultants'},
+        {'name': 'Prof. Augustine Imo: Ebonyi state University, Abakaliki.', 'role': 'Consultants'},
+        {'name': 'Msgr. Prof. Kingsley Nzomiwu: C. Odimegwu Ojukwu University Igbariam.', 'role': 'Consultants'},
+    ]
+
+   
+    return render(request, 'journal/editorial_board.html', {'board_members': board_members})
+
+ board_members = [
+        {role: BoardMember.objects.filter(role=role) for role in roles},
+        {'name': 'Prof. Rina Okonkwo', 'role': 'Editor Chief'},
+        {'name': 'Rev. Fr. Anacletus Ogbunkwu', 'role': 'Editor'},
+        {'name': 'Dr(Mrs) Ifeoma Ezedinachi', 'role': 'Secretary'},
+        {'name': 'Rev. Fr. prof. Nicolas Omenka', 'role': 'Member'},
+        {'name':  'prof. Richard Okafor', 'role': 'Member'},
+        {'name': 'Ven. Prof. Obasi-Kene', 'role': 'Member'},
+        {'name': 'Rev. Fr. Dr. Anthony-Uche Nwachukwu', 'role': 'Member'},
+        {'name': 'Mr. Justus Ugwu', 'role': 'Member'},
+        {'name': 'Mrs. Amaka Chime', 'role': 'Member'},
+        {'name': 'Rev. Fr. Prof. Dr. Christian Anieke: Vice Chancellor, Godfrey Okoye University, Enugu.', 'role': 'Consultant'},
+        {'name': 'Prof. Romanus Egudu: Dean emeritus, FAculty of Arts, Go-Uni. Enugu.', 'role': 'Consultant'},
+        {'name': 'Prof. Obasi Igwe: University of Nigeria, Nsukka.', 'role': 'Consultant'},
+        {'name': 'Prof. Augustine Igwe: Nnamdi Azikwe University, Awka.', 'role': 'Consultant'},
+        {'name': 'Prof. Alvan Ikoku Nwamara: Nnamdi Azikwe University, Awka.', 'role': 'Consultant'},
+        {'name': 'Prof. U.c anyanwu: University of Nigeria, Nsukka.', 'role': 'Consultant'},
+        {'name': 'Prof. Oliver Uche: Nnamdi Azikwe University, Awka.', 'role': 'Consultant'},
+        {'name': 'Prof. Richard Okafor: Godfrey Okoye University, Enugu.', 'role': 'Consultant'},
+        {'name': 'Prof. Augustine Imo: Ebonyi state University, Abakaliki.', 'role': 'Consultant'},
+        {'name': 'Msgr. Prof. Kingsley Nzomiwu: C. Odimegwu Ojukwu University Igbariam.', 'role': 'Consultant'},
+        {role: BoardMember.objects.filter(role=role) for role in roles},
+    ]
+ 

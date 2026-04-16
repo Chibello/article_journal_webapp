@@ -1,0 +1,109 @@
+{% extends 'journal/base.html' %}
+
+{% load static %}
+{% block content %}
+
+<section class="hero">
+    <center><h2> Welcome to Thinkers Journal: A journal of the Faculty of Arts. </h2></center>
+    
+    
+    <!--center><h3>Promoting Philosophical Discourse in Africa</h3></center>
+    <p> A peer-reviewed journal publishing original research in all areas of philosophy
+        Thinkers Journal of Philosophy and Studies is an open access philosophy journal. 
+        This Journal is published by the Research Center for Professional Logic and African Philosophy . It accepts submissions on all philosophical topics and from 
+        all philosophical traditions/studies with a good African background.<br> <br>
+        Among other things, special consideration is given to the following: logic, history of philosophy, epistemology, comparative philosophy, work in both the analytic and continental traditions, as well as formal and empirically informed philosophy 
+        and other areas of arts. We  are strongly committed to diversity, interdisciplinary research from other fields of learning. <br> <br>
+        Authors retain copyright under the Creative Commons Attribution-Non Commercial-No Derivs 3.0 license. 
+        <br>This journal is organized by a theme of professors across the globe in different fields of philosophy but with particular interest in African Philosophy and studies.
+        <br> <br>The editorial crew is free to reject any article that did not meet the standard. <br> <br>
+        Papers are published following annual regulation schedule.
+    </p-->
+
+
+<center><h4> Aim and Scope </h4></center>
+<p class="justify-text">
+ 
+   Thinkers journal is high visibility peer-review academic journal of the Faculty of Arts, Godfrey Okoye University, Enugu, Nigeria. 
+   The journal disseminates evidence-based research works, relevant to, but not completely limited to the broad scope of the Arts, Management
+   and Social Sciences.
+</p>
+<br> 
+<p class="justify-text">
+
+   The Faculty of Arts and the authority of Godfrey Okoye University, Enugu, do not guarantee the reviews and accuracy of data used in this
+   journal, and accepts no responsibility for any consequences of their use.
+</p>
+
+</section>
+
+<!--<section class="latest-issue">
+    <h2>Latest Issue</h2>
+    {% if latest_issue %}
+    <div class="issue-card">
+        {% if latest_issue.cover_image %}
+        <div class="issue-cover">
+            <img src="{{ latest_issue.cover_image.url }}" alt="{{ latest_issue }} Cover">
+        </div>
+        {% endif %}
+        <div class="issue-details">
+            <h3>{{ latest_issue }}</h3>
+            <p class="issue-date">Published: {{ latest_issue.published_date|date:"F j, Y" }}</p>
+            {% if latest_issue.description %}
+            <p class="issue-description">{{ latest_issue.description|truncatewords:30 }}</p>
+            {% endif %}
+            <a href="{% url 'journal:issue_detail' latest_issue.pk %}" class="btn">View Issue</a>
+        </div>
+    </div>
+    {% else %}
+    <p>No issues available at the moment.</p>
+    {% endif %}
+</section> -->
+
+<!--<section class="recent-articles">
+    <h2>Recent Articles</h2>
+    <div class="article-grid">
+        {% for article in recent_articles %}
+        <div class="article-card">
+            <h3><a href="{% url 'journal:article_detail' article.pk %}">{{ article.title }}</a></h3>
+            <p class="authors">{{ article.authors }}</p>
+            <p class="abstract">{{ article.abstract|truncatewords:20 }}</p>
+            <div class="article-meta">
+                <span>Published in: {{ article.issue }}</span>
+                <span>Views: {{ article.views }}</span>
+                <span>Downloads: {{ article.downloads }}</span>
+            </div>
+            <div class="article-actions">
+                <a href="{% url 'journal:download_article' article.pk 'pdf' %}" class="btn btn-small">Download PDF</a>
+                {% if article.doc_file %}
+                <a href="{% url 'journal:download_article' article.pk 'doc' %}" class="btn btn-small">Download DOC</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p>No articles available at the moment.</p>
+        {% endfor %}
+    </div>
+</section>-->
+
+<!--<section class="journal-info">
+    <div class="info-card">
+        <h3>About the Journal</h3>
+        <p>The African Journal of Philosophy is a leading publication dedicated to philosophical research with a focus on African perspectives and contexts.</p>
+        <a href="{% url 'journal:about' %}" class="btn">Learn More</a>
+    </div>
+    
+    <div class="info-card">
+        <h3>Submission Guidelines</h3>
+        <p>We welcome submissions from scholars working in all areas of philosophy. Manuscripts undergo a rigorous peer-review process.</p>
+        <a href="{% url 'journal:submission' %}" class="btn">Submit Article</a>
+    </div>
+    
+    <div class="info-card">
+        <h3>Editorial Board</h3>
+        <p>Our editorial board consists of distinguished scholars from around the world who are experts in various philosophical disciplines.</p>
+        <a href="{% url 'journal:editorial_board' %}" class="btn">Meet the Team</a>
+    </div>
+</section>-->
+
+{% endblock %}

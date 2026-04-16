@@ -1,0 +1,102 @@
+{% extends "journal/base.html" %}
+{% block content %}
+
+<style>
+  .editorial-board-section {
+    margin-bottom: 2rem;
+  }
+  .editorial-board-section h3 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #222;
+  }
+  .editorial-board-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .editorial-member {
+    background: #f9f9f9;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    flex: 1 1 250px;
+    max-width: 300px;
+    transition: box-shadow 0.3s ease;
+  }
+  .editorial-member:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .editorial-member h4 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    color: #1a1a1a;
+  }
+  .editorial-member p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  .editorial-member a {
+    color: #007BFF;
+    text-decoration: none;
+  }
+  .editorial-member a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<h2>Editorial Board</h2>
+
+<div class="editorial-board-section">
+  <h3>Chief Editor</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Chief Editor" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Chief Editor found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="editorial-board-section">
+  <h3>Editor</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Editor" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Editors found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="editorial-board-section">
+  <h3>Board of Consultants</h3>
+  <div class="editorial-board-list">
+    {% for member in board_members %}
+      {% if member.role == "Board of Consultors" %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Board of Consultors found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

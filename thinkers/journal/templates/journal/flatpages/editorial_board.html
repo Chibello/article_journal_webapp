@@ -1,0 +1,86 @@
+{% extends "journal/base.html" %}
+{% block content %}
+
+<h2>Editorial Board</h2>
+
+<div class="editorial-board-section">
+  <h3>Chief Editor</h3>
+  {% if chief_editors %}
+    <div class="editorial-board-list">
+      {% for member in chief_editors %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No Chief Editor found.</p>
+  {% endif %}
+</div>
+
+<div class="editorial-board-section">
+  <h3>Editor</h3>
+  {% if editors %}
+    <div class="editorial-board-list">
+      {% for member in editors %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No Editors found.</p>
+  {% endif %}
+</div>
+
+<div class="editorial-board-section">
+  <h3>Secretary</h3>
+  {% if secretaries %}
+    <div class="editorial-board-list">
+      {% for member in secretaries %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No Secretaries found.</p>
+  {% endif %}
+</div>
+
+<div class="editorial-board-section">
+  <h3>Members</h3>
+  {% if members %}
+    <div class="editorial-board-list">
+      {% for member in members %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No Members found.</p>
+  {% endif %}
+</div>
+
+<div class="editorial-board-section">
+  <h3>Board of Consultants</h3>
+  {% if consultants %}
+    <div class="editorial-board-list">
+      {% for member in consultants %}
+      <div class="editorial-member">
+        <h4>{{ member.name }}</h4>
+        <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No Board of Consultants found.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

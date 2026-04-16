@@ -1,0 +1,70 @@
+{% extends "journal/base.html" %}
+{% block content %}
+
+<!--<h1>Current Issue</h1>
+{% if current_issue %}
+  <p>{{ current_issue.title }} - Published on {{ current_issue.published_date|date:"F d, Y" }}</p>
+{% else %}
+  <p>No current issue available.</p>
+{% endif %}-->
+
+<div class="sidebar-section current-issue">
+        {% if latest_issue %}
+          <h3>Current Volume</h3>
+          <h4> {{ latest_issue. }} Issue {{ latest_issue.number }}</h4>
+          <p>Published on {{ latest_issue.published_date|date:"F j, Y" }}</p>
+          <a href="{% url 'journal:issue_detail' latest_issue.pk %}" class="btn">Read Issue</a>
+        {% else %}
+          <p>No current issue available.</p>
+        {% endif %}
+</div>
+
+
+<!--<h1>Upcoming Issue</h1>-->
+<!--{% if future_issue %}
+  <p>{{ future_issue.title }} - Expected on {{ future_issue.published_date|date:"F d, Y" }}</p>
+{% else %}
+  <p>No upcoming issues planned.</p>
+{% endif %}-->
+
+<h2>Articles of the Current volume</h2> <hr>
+{% if recent_articles %}
+  <ul>
+    {% for article in recent_articles %}
+      <li>
+        <h3>
+  <a href="{% url 'journal:article_detail' article.pk %}">
+    {{ article.title|linebreaksbr }}  {{ article.keywords|linebreaksbr }}
+  </a>
+</h3>
+
+        <p><strong> {{ article.authors|linebreaksbr }}</strong></p>
+        <p><strong>Published:</strong> {{ latest_issue.published_date|date:"F j, Y" }}</p>
+        <!--div class="paper-abstract">
+          <h4>Abstract</h4>
+          <p>{{ article.abstract }}</p>
+        </div>
+
+        <div class="paper-content">
+          <h4>Full Paper</h4>
+          {{ article.content|safe }}
+        </div-->
+
+        <!--{% if article.pdf_file %}
+          <a href="{% url 'journal:view_article_file' article.pk 'pdf' %}" target="_blank" class="btn">View PDF</a>
+          <a href="{% url 'journal:download_article_file' article.pk 'pdf' %}" class="btn">Download PDF</a>
+        {% endif %}
+
+        {% if article.doc_file %}
+          <a href="{% url 'journal:view_article_file' article.pk 'doc' %}" target="_blank" class="btn">View DOCX</a>
+          <a href="{% url 'journal:download_article_file' article.pk 'doc' %}" class="btn">Download DOCX</a>
+        {% endif %}-->
+      </li>
+      <hr>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No recent articles found.</p>
+{% endif %}
+
+{% endblock %}
